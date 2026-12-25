@@ -8,7 +8,7 @@ public final class MicService extends Service{
  public IBinder onBind(Intent i){return null;}
  Notification note(String state,String detail){
   PendingIntent stop=PendingIntent.getService(this,1,new Intent(this,MicService.class).setAction("stop"),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-  return new Notification.Builder(this,"dive_session").setSmallIcon(android.R.drawable.ic_btn_speak_now).setContentTitle("Órbita Dive 0.0.16 · "+state).setContentText(detail.isEmpty()?"Escuta contínua. Botão flutuante para pausar.":detail).setOngoing(true).setOnlyAlertOnce(true).addAction(new Notification.Action.Builder(null,"Encerrar",stop).build()).setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE)).build();
+  return new Notification.Builder(this,"dive_session").setSmallIcon(android.R.drawable.ic_btn_speak_now).setContentTitle("Órbita Dive 0.0.19 · "+state).setContentText(detail.isEmpty()?"Escuta contínua. Botão flutuante para pausar.":detail).setOngoing(true).setOnlyAlertOnce(true).addAction(new Notification.Action.Builder(null,"Encerrar",stop).build()).setContentIntent(PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE)).build();
  }
  static void report(String next,String detail){state=next;MicService s=service;if(s!=null&&active)try{s.getSystemService(NotificationManager.class).notify(44,s.note(next,detail));}catch(Exception ignored){}}
  @Override public int onStartCommand(Intent i,int f,int id){
