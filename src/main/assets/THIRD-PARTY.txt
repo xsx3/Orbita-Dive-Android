@@ -1,0 +1,5 @@
+Órbita Dive para Android: adaptação de Pedro Henrique (XP Sky), com assistência técnica de Lume.
+Base dos protocolos e catálogo: Benson, copyright (c) 2026 Kenvero, licença MIT.
+OkHttp 4.12.0 — Square, Inc. — Apache License 2.0 — https://github.com/square/okhttp
+Okio 3.6.0 — Square, Inc. — Apache License 2.0 — https://github.com/square/okio
+Kotlin stdlib 2.2.21 — JetBrains — Apache License 2.0 — https://github.com/JetBrains/kotlin
