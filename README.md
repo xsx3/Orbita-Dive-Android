@@ -1,12 +1,12 @@
 # Órbita Dive para Android
 
-![Android 11+](https://img.shields.io/badge/Android-11%2B-34a853) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-purple) ![Versão](https://img.shields.io/badge/release-0.0.16-7c4dcc)
+![Android 11+](https://img.shields.io/badge/Android-11%2B-34a853) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-purple) ![Versão](https://img.shields.io/badge/release-0.0.19-7c4dcc)
 
 **Controle seu Android por voz, com acessibilidade e motores de IA configuráveis.**
 
-[Baixar APK da versão 0.0.16](https://github.com/xsx3/Orbita-Dive-Android/releases/tag/v0.0.16) · [Código-fonte](https://github.com/xsx3/Orbita-Dive-Android)
+[Baixar APK da versão 0.0.19](https://github.com/xsx3/Orbita-Dive-Android/releases/tag/v0.0.19) · [Código-fonte](https://github.com/xsx3/Orbita-Dive-Android)
 
-> Release inicial experimental. O aplicativo está em desenvolvimento; alguns controles e fabricantes ainda precisam de testes. Não é uma versão estável nem um produto oficial dos provedores de IA.
+> Release estável do projeto (canal principal). As verificações automatizadas passaram; a compatibilidade com todos os aparelhos e provedores ainda depende de testes reais. Não é um produto oficial dos provedores de IA.
 
 App Android nativo independente. Não é o Órbita Bot, não depende de servidor MausBot e não altera o desktop. Direção: Pedro Henrique / XP Sky. Catálogo e formatos de requisição adaptados da versão Windows 0.1.89. Crédito à base Benson (Kenvero), MIT.
 
@@ -16,7 +16,7 @@ App Android nativo independente. Não é o Órbita Bot, não depende de servidor
 2. Abra o Órbita Dive. Configure chaves individuais dos provedores e salve. Por exemplo, Deepgram Nova-3 (PT-BR) e Gemini. A configuração inicial não contém chaves. As opções ficam em cartões recolhíveis de visão, transcrição e privacidade/diagnóstico. Selecione o raciocínio Mínimo/Baixo/Médio/Alto/Máximo; por padrão Médio e somente enviado aos modelos que suportam o parâmetro. O diagnóstico mostra separadamente os tempos de captura, pausa, transcrição e análise visual. A versão 0.0.2 permite prints da interface; campos de chave ficam mascarados.
 3. Ative o serviço de acessibilidade explicitamente nas configurações do Android. Volte à tela inicial do aplicativo.
 4. Ative a sessão de voz e autorize microfone e notificação. O botão circular inicia a escuta contínua após a confirmação. Arraste-o livremente; a posição é persistida. A fala termina automaticamente após 700 ms de silêncio (ajustável para 500/1100 ms). Toque para pausar ou retomar a escuta. Segure para configurações, cancelar, encerrar a sessão ou confirmar um alvo pendente.
-5. Teste "abra YouTube", "voltar", "tela inicial", "rolar para baixo", "mostrar números", "toque no número dois", "toque em Buscar" e "digite olá". A seleção por número depende dos controles visíveis e acionáveis. Se a IA escolher um alvo, revise o destaque e diga "confirmar alvo" na próxima fala, ou use o botão de confirmação. Se a tela mudar, a ação é recusada. Um comando faz uma ação, não inicia uma cadeia autônoma.
+5. Teste "abra YouTube", "voltar", "tela inicial", "rolar para baixo", "mostrar números", "toque no número dois", "toque em Buscar" e "digite olá". A seleção por número depende dos controles visíveis e acionáveis. A IA toca automaticamente no alvo comum identificado; opções iguais são numeradas. Somente um ponto visual sem controle verificável pede confirmação. Se a tela mudar, a ação é recusada. Um comando faz uma ação, não inicia uma cadeia autônoma.
 6. Diga "parar" ou toque no botão para pausar; use a ação Parar da notificação para encerrar. Bloquear a tela também interrompe a sessão.
 
 Acessibilidade de toque: Android 11+, captura pela API de acessibilidade com autorização do usuário. A escuta é contínua somente durante uma sessão iniciada com consentimento explícito, com indicador e notificação visíveis. O serviço não se reinicia após encerramento. Trechos de fala são enviados ao motor selecionado; silêncio é descartado. A confirmação por voz usa a mesma transcrição escolhida.
@@ -35,17 +35,17 @@ Ainda não portados: OpenCode local com pareamento, Earlybird, Parakeet/Nemotron
 
 - Chaves criptografadas via Android Keystore; sem logs de credenciais, backup ou servidor de controle remoto.
 - As capturas visuais opcionais são enviadas apenas para o endpoint escolhido, somente após um comando explícito. A árvore dos controles visíveis pode ser enviada para resolver um alvo visual; as chaves ficam separadas por provedor.
-- Bloqueio conservador de telas de credenciais, segurança, pagamentos, permissões e aplicativos protegidos. Não remove permissões do sistema; não modifica outras aplicações. Sem comandos de shell ou ações autônomas.
+- Nenhum aplicativo instalado é excluído da abertura pelo nome. Configurações e apps bancários funcionam com navegação acessível; dados de telas privadas não são enviados a provedores externos. Credenciais e autorizações do sistema não são automatizadas. Não remove permissões do sistema; não modifica outras aplicações. Sem comandos de shell ou ações autônomas.
 - Ações de alto impacto (envio, compra, exclusão, permissões, credenciais) não são automatizadas nesta prévia. O sistema não registra a navegação no fundo.
 - As APIs externas podem cobrar e possuem políticas de privacidade próprias. Nenhuma conta é necessária para abrir o APK.
 
 ## Estado de validação
 
-Compilação nativa com Android SDK 37, target 35, min 30. APK assinado com o certificado de prévia para preservar as atualizações. 516 verificações locais: 123 contratos de APIs e 31 verificações de OAuth (PKCE, URL, nonce, assinatura RSA, identidade, escopos, SSE completo), 16 verificações da cápsula e 31 de detecção de fala, arraste e raciocínio (áudio sintético), 17 de escuta contínua, 10 de legenda temporária, 35 de comandos naturais, 44 de comandos de números e Enter, 18 de janela, ação e lançamento, 36 de títulos de cartões, 10 de interrupção por nova fala, 37 de limpeza e ordinais, 38 de gaveta e seletor de apps, 37 de fila e semântica, 8 de leitura visual, 25 de nomes falados. Não foram usadas chaves reais, não há emulador/dispositivo conectado e o lançamento/voz/HyperOS ainda precisam de teste físico. Não é uma publicação estável. O APK é disponibilizado como release inicial para testes públicos.
+Compilação nativa com Android SDK 37, target 35, min 30. APK assinado para teste privado. 516 verificações locais: 123 contratos de APIs e 31 verificações de OAuth (PKCE, URL, nonce, assinatura RSA, identidade, escopos, SSE completo), 16 verificações da cápsula e 31 de detecção de fala, arraste e raciocínio (áudio sintético), 17 de escuta contínua, 10 de legenda temporária, 35 de comandos naturais, 44 de comandos de números e Enter, 18 de janela, ação e lançamento, 36 de títulos de cartões, 10 de interrupção por nova fala, 37 de limpeza e ordinais, 38 de gaveta e seletor de apps, 37 de fila e semântica, 8 de leitura visual, 25 de nomes falados. Não foram usadas chaves reais, não há emulador/dispositivo conectado e o lançamento/voz/HyperOS ainda precisam de teste físico. Não é uma publicação estável.
 
 ## Build
 
-Java 17; Android SDK build-tools 37.0.0 e plataforma android-37.0; os JARs públicos usados para Flux são incluídos em libs. Defina ANDROID_HOME e JAVA_HOME/PATH, rode ./build.sh. O script cria um certificado de teste local se DIVE_KEYSTORE não for indicado. A chave privada usada na distribuição não está nos fontes. Compilações próprias com outro certificado não podem atualizar o APK da XP Sky diretamente. Para os testes JVM, baixe org.json:json:20240303, defina JSON_JAR e rode ./test.sh.
+Java 17; Android SDK build-tools 37.0.0 e plataforma android-37.0; os JARs públicos usados para Flux são incluídos em libs. Defina ANDROID_HOME e JAVA_HOME/PATH, rode ./build.sh. O script cria um certificado de teste local se DIVE_KEYSTORE não for indicado. O certificado privado usado na distribuição de teste não é incluído nos fontes. Para os testes JVM, baixe org.json:json:20240303, defina JSON_JAR e rode ./test.sh.
 
 Licença MIT preservada. Avisos Apache 2.0 das dependências acompanham o APK.
 
@@ -93,3 +93,12 @@ Licença MIT preservada. Avisos Apache 2.0 das dependências acompanham o APK.
 
 ### 0.0.16
 - Nome falado sem verbo deixa de ser descartado quando o item é texto não clicável. Procura títulos visíveis, compara fonética com nomes completos (Muzi da Meta → Muse da Meta), e encaminha alvos curtos plausíveis ao motor visual se não houver correspondência. Correspondências inequívocas podem tocar o rótulo visível; duplicatas são marcadas e aguardam opção 1/2. Não confunde nomes compostos com Lite/Pro ou avaliações, nem toca em Instalar.
+
+### 0.0.17
+- Avisos e textos informativos deixam de ser tratados como operações sensíveis por palavras isoladas. O OK da classificação indicativa da Play Store é reconhecido como fechamento de aviso; preserva a proteção de credenciais e operações críticas reais.
+
+### 0.0.18
+- Alvos comuns selecionados pela IA são acionados automaticamente após revalidar a tela; OK/Enter comum dispensa segunda confirmação. Opções iguais são numeradas; pontos visuais sem controle verificável mantêm a confirmação. Operações críticas continuam protegidas.
+
+### 0.0.19
+- Removida a lista de pacotes proibidos na abertura e navegação. Configurações, apps financeiros e interfaces comuns do sistema podem ser abertos e controlados pelos elementos acessíveis. Telas privadas usam navegação local por voz e números; componentes de autorização e credenciais não são contornados.

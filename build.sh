@@ -15,6 +15,6 @@ javac --release 8 -classpath "$PLAT:libs/*" -d "$OUT/classes" $(find src/main/ja
 if [ ! -f "${DIVE_KEYSTORE:-$PWD/dive-debug.keystore}" ];then
  keytool -genkeypair -keystore "${DIVE_KEYSTORE:-$PWD/dive-debug.keystore}" -storepass android -keypass android -alias orbita-dive-private -dname "CN=Orbita Dive Preview,O=XP Sky" -keyalg RSA -keysize 2048 -validity 10000
 fi
-"$BT/apksigner" sign --ks "${DIVE_KEYSTORE:-$PWD/dive-debug.keystore}" --ks-pass pass:android --key-pass pass:android --ks-key-alias orbita-dive-private --out "$OUT/Orbita-Dive-Android-0.0.16.apk" "$OUT/aligned.apk"
-"$BT/apksigner" verify --verbose "$OUT/Orbita-Dive-Android-0.0.16.apk"
-"$BT/aapt2" dump badging "$OUT/Orbita-Dive-Android-0.0.16.apk" | head -20
+"$BT/apksigner" sign --ks "${DIVE_KEYSTORE:-$PWD/dive-debug.keystore}" --ks-pass pass:android --key-pass pass:android --ks-key-alias orbita-dive-private --out "$OUT/Orbita-Dive-Android-0.0.19.apk" "$OUT/aligned.apk"
+"$BT/apksigner" verify --verbose "$OUT/Orbita-Dive-Android-0.0.19.apk"
+"$BT/aapt2" dump badging "$OUT/Orbita-Dive-Android-0.0.19.apk" | head -20
