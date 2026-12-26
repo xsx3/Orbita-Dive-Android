@@ -10,6 +10,10 @@
 
 App Android nativo independente. Não é o Órbita Bot, não depende de servidor MausBot e não altera o desktop. Direção: Pedro Henrique / XP Sky. Catálogo e formatos de requisição adaptados da versão Windows 0.1.89. Crédito à base Benson (Kenvero), MIT.
 
+## Demonstração em funcionamento
+
+![Demonstração do Órbita Dive para Android](orbita-dive-android-demonstracao.gif)
+
 ## Teste no Android 11 ou superior
 
 1. Instale o APK. Em alguns fabricantes, o Android exige que o usuário permita configurações restritas do aplicativo instalado manualmente antes de ativar uma acessibilidade. Não desabilite o Play Protect.
